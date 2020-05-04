@@ -1,0 +1,4 @@
+{
+  "mongoURI": "mongodb+srv://vale123:Password0@game-4hhv9.mongodb.net/test?retryWrites=true&w=majority",
+  "jwtSecret": "secret"
+}
