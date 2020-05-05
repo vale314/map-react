@@ -12,9 +12,11 @@
     "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix client && npm run build --prefix client"
   },
   "dependencies": {
+    "@ant-design/icons": "^4.1.0",
     "@google-cloud/automl": "^2.0.0",
     "@google-cloud/language": "^4.0.0",
     "@google-cloud/storage": "^4.7.0",
+    "antd": "^3.20.1",
     "bcryptjs": "^2.4.3",
     "cheerio": "^1.0.0-rc.3",
     "client": "0.0.1",
