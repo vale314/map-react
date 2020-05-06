@@ -26,7 +26,13 @@ const Home = () => {
   const alertContext = useContext(AlertContext);
 
   const { setAlert } = alertContext;
-  const { sendUrl, text, cloudWords, load, sendUrlIA } = scrapingContext;
+  const {
+    sendUrl,
+    sendInfTable,
+    cloudWords,
+    load,
+    sendUrlIA,
+  } = scrapingContext;
 
   const [user, setUser] = useState({
     url: "",
@@ -41,11 +47,6 @@ const Home = () => {
     authContext.loadUser();
     //eslint-disable-next-line
   }, []);
-
-  useEffect(() => {
-    console.log("INDEX");
-    console.log(cloudWords);
-  }, [cloudWords]);
 
   const options = {
     colors: ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b"],
@@ -121,6 +122,7 @@ const Home = () => {
             cols: resp.cols,
             rows: newRows,
           });
+          sendInfTable({ rows: newRows });
         }
       }
     });

@@ -23,7 +23,7 @@ const ScrapingState = (props) => {
     dataM: [],
     arr: [],
     cloudWords: [],
-    dataArray: [],
+    rows: [],
     load: false,
     text: "",
     err: "",
@@ -32,7 +32,7 @@ const ScrapingState = (props) => {
   const [state, dispatch] = useReducer(scrapingReducer, initialState);
 
   const sendInfTable = (data) =>
-    dispatch({ type: SCRAPING_LOAD_FILE, payload: data.array });
+    dispatch({ type: SCRAPING_LOAD_FILE, payload: data.rows });
 
   // Load User
   const sendUrl = async (formData) => {
@@ -263,6 +263,7 @@ const ScrapingState = (props) => {
         dataM: state.dataM,
         cloudWords: state.cloudWords,
         load: state.load,
+        rows: state.rows,
         sendUrl,
         clearErrors,
         resetFieldsAll,

@@ -11,6 +11,8 @@
     "antd": "^3.20.1",
     "axios": "^0.19.2",
     "common": "^0.2.5",
+    "jquery": "^3.5.1",
+    "jquery-mapael": "^2.2.0",
     "material-table": "^1.57.2",
     "react": "^16.13.1",
     "react-dom": "^16.13.1",

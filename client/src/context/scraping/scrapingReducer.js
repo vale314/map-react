@@ -23,7 +23,7 @@ export default (state, action) => {
     case SCRAPING_LOAD_FILE:
       return {
         ...state,
-        dataArray: action.payload,
+        rows: action.payload,
       };
     case SCRAPING_RESET:
       return {

@@ -2,15 +2,15 @@ import React, { Component } from "react";
 
 import MaterialTable from "material-table";
 import Button from "@material-ui/core/Button";
+import { withRouter } from "react-router-dom";
 
-export default class ExcelPage extends Component {
+class ExcelPage extends Component {
   constructor(props) {
     super(props);
     this.tableRef = React.createRef();
     this.state = {
       cols: [],
       rows: [],
-      errorMessage: null,
       columns: [
         {
           title: "NOBILIS",
@@ -37,11 +37,8 @@ export default class ExcelPage extends Component {
     this.onSubmit = this.onSubmit.bind(this);
   }
 
-  onSubmit = (e, p) => {
-    console.log(this.tableRef);
-    if (this.tableRef.current) {
-      //console.log(this.tableRef.current.state.data);
-    }
+  onSubmit = () => {
+    this.props.history.push("/map");
   };
 
   UNSAFE_componentWillReceiveProps(props) {
@@ -101,11 +98,7 @@ export default class ExcelPage extends Component {
                 }),
             }}
           />
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={(e) => this.onSubmit(e, "")}
-          >
+          <Button variant="contained" color="primary" onClick={this.onSubmit}>
             Enviar
           </Button>
         </div>
@@ -113,3 +106,5 @@ export default class ExcelPage extends Component {
     );
   }
 }
+
+export default withRouter(ExcelPage);
