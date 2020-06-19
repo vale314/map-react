@@ -8,7 +8,7 @@ import React, {
 
 import $ from "jquery";
 import "jquery-mapael";
-import "jquery-mapael/js/maps/mexico";
+import "../../../node_modules/jquery-mapael/js/maps/mexico";
 
 import AuthContext from "../../context/auth/authContext";
 import AlertContext from "../../context/alert/alertContext";
@@ -82,6 +82,9 @@ const Map = () => {
 
   const algorithm = (array) => {
     var arrayJSONL = bestCopyEver(arrayJSON);
+    elems.map((i) => {
+      arrayJSONL[i].value = "0";
+    });
     array.map((i) => {
       if (
         i.ESTADO !== undefined &&
@@ -123,7 +126,6 @@ const Map = () => {
       if (isEmpty(user.arrayJSON)) {
         return;
       }
-      console.log(user.arrayJSON);
 
       $(".mapcontainer").mapael({
         map: {

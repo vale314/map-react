@@ -7,7 +7,7 @@ export const elems = [
   "PUEBLA",
   "TLAXCALA",
   "MORELOS",
-  "DISTRITO FEDERAL",
+  "CDMX",
   "HIDALGO",
   "MEXICO",
   "BAJA CALIFORNIA SUR",
